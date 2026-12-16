@@ -27,7 +27,8 @@
                         { "id": "C", "text": "选项 C" },
                         { "id": "D", "text": "选项 D" }
                     ],
-                    "answer": ["A", "C"]
+                    "answer": ["A", "C"],
+                    "explanation": "都说了选AC。"
                 },
                 {
                     "id": "judge-1",
@@ -45,7 +46,7 @@
                 {
                     "id": "example-image",
                     "type": "single",
-                    "stem": "这道题有图片和解析",
+                    "stem": "这道题有图片",
                     "images": ["https://via.placeholder.com/150"],
                     "options": [
                         { "id": "A", "text": "选项 A" },
@@ -66,7 +67,8 @@
                         { "id": "C", "text": "$$\\int_0^1 x dx$$" },
                         { "id": "D", "text": "$$\\frac{1}{2}$$" }
                     ],
-                    "answer": "B"
+                    "answer": "B",
+                    "explanation": "勾股定理是 $$a^2 + b^2 = c^2$$。"
                 },
                 {
                     "id": "example-pre",
@@ -78,7 +80,8 @@
                         { "id": "C", "text": "`const z = 30;`" },
                         { "id": "D", "text": "`int a = 5;`" }
                     ],
-                    "answer": ["A", "B", "C"]
+                    "answer": ["A", "B", "C"],
+                    "explanation": "在 JavaScript 中，`var`、`let` 和 `const` 都可以用来声明变量。"
                 },
                 {
                     "id": "example-latex-stem",
@@ -90,7 +93,8 @@
                         { "id": "C", "text": "$$\\ln(x)$$" },
                         { "id": "D", "text": "$$1$$" }
                     ],
-                    "answer": "A"
+                    "answer": "A",
+                    "explanation": "导数公式：$$\\frac{d}{dx}e^x = e^x$$。"
                 },
                 {
                     "id": "example-code",
@@ -102,7 +106,8 @@
                         { "id": "C", "text": "`undefined`" },
                         { "id": "D", "text": "`NaN`" }
                     ],
-                    "answer": "A"
+                    "answer": "A",
+                    "explanation": "`add(2, 3)` 调用函数 `add`，返回值是 `2 + 3`，即 `5`。"
                 }
             ]
         }
