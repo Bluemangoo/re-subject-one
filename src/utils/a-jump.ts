@@ -13,21 +13,37 @@ class AJump {
         let url = this.url;
         let path = this.path;
         let r = this.getRoute(path);
+        let outFlag = false;
         while (r.type == "redirect") {
             url = r.url;
             path = url.split("?")[0] || "/";
             // noinspection HttpUrlsUsage
             if (url.startsWith("http://") || url.startsWith("https://")) {
                 window.location.replace(url);
+                this.title = makeTitle("正在重定向")();
+                this.component = shallowRef(PageRedirect);
+                outFlag = true;
+                break;
             }
 
             r = this.getRoute(path);
         }
-        this.title = this.getTitle(r);
-        this.component = shallowRef(r.component);
-        if (this.url != url) {
-            this.url = url;
-            window.history.replaceState("", "", this.url);
+        if (!outFlag) {
+            const r1 = r as {
+                type: "page";
+                path: string | RegExp;
+                component: Component;
+                title: string | (() => string);
+            };
+            this.title = this.getTitle(r1);
+            this.component = shallowRef(r1.component);
+            if (this.url != url) {
+                this.url = url;
+                window.history.replaceState("", "", this.url);
+            }
+        } else {
+            // unreachable code
+            this.component = shallowRef(PageRedirect);
         }
 
         const that = this;
@@ -122,6 +138,7 @@ class AJump {
         this.title = this.getTitle(r);
         document.title = this.title;
         this.component.value = r.component;
+        this.path = url.split("?")[0] || "/";
         if (this.url != url) {
             this.url = url;
             window.history.replaceState("", "", this.url);

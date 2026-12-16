@@ -51,9 +51,9 @@ function clickOption(option: symbol) {
             selected.splice(0, selected.length);
         }
         selected.push(option);
-    }
-    if (autoCommit.value && isSingle) {
-        submitAnswer();
+        if (autoCommit.value && isSingle) {
+            submitAnswer();
+        }
     }
 }
 
@@ -108,6 +108,7 @@ function submitAnswer() {
     diff.value = his.diff();
     isCorrect.value = his.check();
     answer.value = q.rightOptions();
+    answerHistoryIndex.value = 1;
     if (autoNext.value && isCorrect.value) {
         waitAndNext();
     }
@@ -138,6 +139,7 @@ function buildButtonClass(option: symbol) {
 let answerHistoryIndex = ref<number | null>(null);
 
 function prevQuestion() {
+    cancelTimer();
     const hisLen = answerHistories.length;
     if (hisLen == 0) {
         return;
@@ -153,6 +155,7 @@ function prevQuestion() {
     loadHistoryQuestion();
 }
 function nextQuestion() {
+    cancelTimer();
     if (answerHistoryIndex.value == null || answerHistoryIndex.value <= 1) {
         answerHistoryIndex.value = null;
         selected.splice(0, selected.length);

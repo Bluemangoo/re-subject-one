@@ -16,7 +16,11 @@ import { refRawField } from "../utils/responsive.ts";
 import { confirm } from "./confirm-model.vue";
 import IconTrash from "./icons/icon-trash.vue";
 import chooser from "../data/chooser.ts";
-import { importFromJson } from "../data/json-tree.ts";
+import {
+    importFromJson,
+    initData,
+    saveTreeToLocalStorage,
+} from "../data/json-tree.ts";
 
 defineProps({
     modelValue: { type: Boolean, default: false },
@@ -68,6 +72,8 @@ const handleFiles = async (files: File[]) => {
             }
         });
     });
+    saveTreeToLocalStorage();
+    initData();
 };
 
 const triggerFileInput = () => {
@@ -180,7 +186,7 @@ async function deleteBank(bank: QuestionBank) {
                         </div>
                         <scrollbar
                             v-if="warnings.length > 0"
-                            class="relative bg-red2-85 rounded-lg p-4 my-4 max-h-40 text-sm "
+                            class="relative bg-red2-85 rounded-lg p-4 my-4 max-h-40 text-sm"
                         >
                             <button
                                 type="button"
@@ -357,7 +363,7 @@ async function deleteBank(bank: QuestionBank) {
                                         <tooltip>
                                             <icon-trash
                                                 class="cursor-pointer size-4 text-red2-50"
-                                                @click="deleteBank(bank)"
+                                                @click.stop="deleteBank(bank)"
                                             />
 
                                             <template #content>

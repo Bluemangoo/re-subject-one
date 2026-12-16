@@ -1,6 +1,7 @@
 import type { SQuestion } from "./static";
 import type AnswerHistory from "./answer-history.ts";
 import type QuestionBank from "./question-bank.ts";
+import { shallowReactive } from "vue";
 
 export class OptionLetter {
     readonly display: string;
@@ -39,7 +40,7 @@ export const optionLetters = new OptionLetters();
 export default class Question {
     protected readonly bindData: SQuestion;
     readonly bank: QuestionBank;
-    history: AnswerHistory[] = [];
+    readonly history: AnswerHistory[] = shallowReactive([]);
 
     constructor(bindData: SQuestion, bank: QuestionBank) {
         this.bindData = bindData;

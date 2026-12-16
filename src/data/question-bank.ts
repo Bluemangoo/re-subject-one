@@ -1,8 +1,9 @@
 import type { SBank } from "./static";
 import Question from "./question.ts";
 import { computed, shallowReactive } from "vue";
-import { answerHistories, loadState } from "./state.ts";
+import { answerHistories, loadState, saveState } from "./state.ts";
 import { saveTreeToLocalStorage, treeRoot } from "./json-tree.ts";
+import { filterInPlace } from "../utils/array.ts";
 
 export default class QuestionBank {
     readonly id: string;
@@ -53,13 +54,14 @@ export default class QuestionBank {
         };
     });
     destroy() {
-        answerHistories.filter((his) => his.question.bank !== this);
+        filterInPlace(answerHistories, (his) => his.question.bank !== this);
         delete bankMap[this.id];
         const idx = treeRoot.banks.findIndex((b) => b.id === this.id);
         if (idx !== -1) {
             treeRoot.banks.splice(idx, 1);
         }
         saveTreeToLocalStorage();
+        saveState(); // save answerHistories
         loadState();
     }
 }

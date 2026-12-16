@@ -43,14 +43,14 @@ export function loadState() {
             const loadedState = JSON.parse(stateStr);
             states.history = loadedState.history || [];
             states.disabledBanks = loadedState.disabledBanks || [];
-            states.enableUnreach = loadedState.enableUnreach || false;
-            states.enableRight = loadedState.enableRight || false;
-            states.enableWrong = loadedState.enableWrong || false;
-            states.enableSingle = loadedState.enableSingle || false;
-            states.enableMultiple = loadedState.enableMultiple || false;
-            states.enableJudge = loadedState.enableJudge || false;
-            states.autoCommit = loadedState.autoCommit || false;
-            states.autoNext = loadedState.autoNext;
+            states.enableUnreach = loadedState.enableUnreach ?? true;
+            states.enableRight = loadedState.enableRight ?? true;
+            states.enableWrong = loadedState.enableWrong ?? true;
+            states.enableSingle = loadedState.enableSingle ?? true;
+            states.enableMultiple = loadedState.enableMultiple ?? true;
+            states.enableJudge = loadedState.enableJudge ?? true;
+            states.autoCommit = loadedState.autoCommit ?? false;
+            states.autoNext = loadedState.autoNext ?? false;
             states.countViewType = loadedState.countViewType || "type";
         } catch (e) {
             console.error("Failed to load app-state from localStorage:", e);
@@ -70,9 +70,17 @@ export function loadState() {
             (q) => q.id() === history.questionId,
         );
         if (!question) continue;
-        const answerHistory = AnswerHistory.fromFile(question, history.answer);
-        question.history.push(answerHistory);
-        answerHistories.push(answerHistory);
+        try {
+            const answerHistory = AnswerHistory.fromFile(
+                question,
+                history.answer,
+            );
+            question.history.length = 0;
+            question.history.push(answerHistory);
+            answerHistories.push(answerHistory);
+        } catch (e) {
+            console.error("Failed to create AnswerHistory from file:", e);
+        }
     }
     // chooser.init>syncUiState 依赖历史记录顺序不能换
     chooser.init(
