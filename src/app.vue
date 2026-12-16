@@ -4,6 +4,10 @@ import { onErrorCaptured, ref } from "vue";
 
 const hasError = ref(false);
 const errorInfo = ref<Error | null>(null);
+if (initError.value != null) {
+    hasError.value = true;
+    errorInfo.value = initError.value;
+}
 
 onErrorCaptured((err) => {
     hasError.value = true;
@@ -16,10 +20,14 @@ onErrorCaptured((err) => {
 aJump.update();
 </script>
 
+<script lang="ts">
+export const initError = ref<Error | null>(null);
+</script>
+
 <template>
     <div class="size-full flex flex-col">
         <div
-            class="size-full max-w-7xl mx-auto flex flex-col min-w-0 overflow-x-hidden"
+            class="w-[calc(100%-4rem)] x-full max-w-7xl mx-auto flex flex-col min-w-0 overflow-x-hidden"
         >
             <div v-if="hasError">
                 <div class="w-full flex flex-col">

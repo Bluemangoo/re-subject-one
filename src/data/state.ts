@@ -62,15 +62,6 @@ export function loadState() {
             enabledBanks.push(bankMap[bankId]);
         }
     }
-    chooser.init(
-        enabledBanks,
-        states.enableUnreach,
-        states.enableRight,
-        states.enableWrong,
-        states.enableSingle,
-        states.enableMultiple,
-        states.enableJudge,
-    );
     answerHistories.length = 0;
     for (const history of states.history) {
         const bank = bankMap[history.bankId];
@@ -83,6 +74,16 @@ export function loadState() {
         question.history.push(answerHistory);
         answerHistories.push(answerHistory);
     }
+    // chooser.init>syncUiState 依赖历史记录顺序不能换
+    chooser.init(
+        enabledBanks,
+        states.enableUnreach,
+        states.enableRight,
+        states.enableWrong,
+        states.enableSingle,
+        states.enableMultiple,
+        states.enableJudge,
+    );
 }
 
 export const autoCommit = refRawField(

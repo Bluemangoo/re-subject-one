@@ -65,19 +65,19 @@ export default class Question {
     stem(): string {
         return this.bindData.stem;
     }
-    images(): string[] | undefined {
-        return this.bindData.images;
+    images(): string[] {
+        return this.bindData.images || [];
     }
-    protected _options: [symbol, string][] | null = null;
+    protected _options: [symbol, string, string | undefined][] | null = null;
     protected _rightOptions: symbol[] | null = null;
-    options(): [symbol, string][] {
+    options(): [symbol, string, string | undefined][] {
         if (this._options) {
             return this._options;
         }
         if (this.bindData.type === "judge") {
             this._options = [
-                [optionLetters.TRUE, "正确"],
-                [optionLetters.FALSE, "错误"],
+                [optionLetters.TRUE, "正确", undefined],
+                [optionLetters.FALSE, "错误", undefined],
             ];
         } else {
             const sorted = this.bindData.options.sort((a, b) =>
@@ -86,6 +86,7 @@ export default class Question {
             this._options = sorted.map((option) => [
                 optionLetters.find(option.id),
                 option.text,
+                option.image,
             ]);
         }
         return this._options;

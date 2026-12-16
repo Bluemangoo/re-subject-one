@@ -2,7 +2,7 @@
 import chooser from "../data/chooser.ts";
 import MarkdownRender from "../components/markdown-render.vue";
 import Question, { optionLetters } from "../data/question.ts";
-import { onMounted, onUnmounted, reactive, ref, watch } from "vue";
+import { nextTick, onMounted, onUnmounted, reactive, ref, watch } from "vue";
 import AnswerHistory from "../data/answer-history.ts";
 import {
     answerHistories,
@@ -165,7 +165,9 @@ function nextQuestion() {
         loadHistoryQuestion();
     }
 }
-function loadHistoryQuestion() {
+async function loadHistoryQuestion() {
+    const root = document.documentElement;
+    root.style.setProperty("--button-duration", "0ms");
     const his =
         answerHistories[answerHistories.length - answerHistoryIndex.value!];
     selected.splice(0, selected.length);
@@ -174,6 +176,10 @@ function loadHistoryQuestion() {
     isCorrect.value = his.check();
     answer.value = his.question.rightOptions();
     question.value = his.question;
+
+    await nextTick();
+    void getComputedStyle(root).opacity;
+    root.style.removeProperty("--button-duration");
 }
 const copyOk = ref(false);
 async function copyQuestion() {
@@ -194,6 +200,7 @@ const typeDropdownRef = ref<HTMLElement | null>(null);
 const questionTypes = [
     {
         key: "single" as const,
+        icon: IconCircleCheck,
         label: "单选题",
         enabled: () => chooser.enableSingle.value,
         toggle: () => {
@@ -203,6 +210,7 @@ const questionTypes = [
     },
     {
         key: "multiple" as const,
+        icon: IconSquareCheck,
         label: "多选题",
         enabled: () => chooser.enableMultiple.value,
         toggle: () => {
@@ -212,6 +220,7 @@ const questionTypes = [
     },
     {
         key: "judge" as const,
+        icon: IconCircleCheckCross,
         label: "判断题",
         enabled: () => chooser.enableJudge.value,
         toggle: () => {
@@ -378,13 +387,9 @@ onUnmounted(() => {
                             "
                         >
                             <div class="flex flex-row items-center gap-x-2">
-                                <div
-                                    class="rounded-full size-2 flex items-center justify-center transition-colors duration-300"
-                                    :class="
-                                        item.enabled()
-                                            ? 'bg-apricot-60'
-                                            : 'bg-disabled-70/60'
-                                    "
+                                <component
+                                    :is="item.icon"
+                                    class="rounded-full size-3 flex items-center justify-center transition-colors duration-300"
                                 />
                                 <span>{{ item.label }}</span>
                             </div>
@@ -400,10 +405,10 @@ onUnmounted(() => {
                         class="flex flex-row items-center size-6 rounded-lg hover:bg-apricot-90 cursor-pointer justify-center text-center self-baseline"
                     >
                         <icon-check-check
-                            class="size-5"
+                            class="size-4"
                             :class="
                                 autoCommit
-                                    ? 'text-blue2-60'
+                                    ? 'text-apricot-60'
                                     : 'text-disabled-70/60'
                             "
                         />
@@ -423,10 +428,10 @@ onUnmounted(() => {
                         class="flex flex-row items-center size-6 rounded-lg hover:bg-apricot-90 cursor-pointer justify-center text-center self-baseline"
                     >
                         <icon-layout-arrow-down
-                            class="size-5"
+                            class="size-4"
                             :class="
                                 autoNext
-                                    ? 'text-blue2-60'
+                                    ? 'text-apricot-60'
                                     : 'text-disabled-70/60'
                             "
                         />
@@ -471,6 +476,14 @@ onUnmounted(() => {
                                     class="inline [&>p:first-child]:inline"
                                     :content="question.stem()"
                                 />
+                                <img
+                                    v-if="question.images().length > 0"
+                                    v-for="image in question.images()"
+                                    :key="image"
+                                    :src="image"
+                                    :alt="image"
+                                    class="max-w-full object-contain"
+                                />
                             </div>
                             <div class="flex flex-col gap-y-3 pt-6 w-full">
                                 <button
@@ -478,12 +491,12 @@ onUnmounted(() => {
                                     :key="option[0]"
                                     @click="clickOption(option[0])"
                                     :disabled="diff != null"
-                                    class="px-4 py-3 flex flex-row gap-2 border-2 not-disabled:cursor-pointer transition-colors duration-300"
+                                    class="px-4 py-3 flex flex-row gap-2 border-2 not-disabled:cursor-pointer transition-colors button-transition"
                                     role="button"
                                     :class="buildButtonClass(option[0])"
                                 >
                                     <div
-                                        class="rounded-full size-8 flex items-center justify-center text-center self-baseline button-icon transition-colors duration-300"
+                                        class="rounded-full size-8 flex items-center justify-center text-center self-baseline button-icon transition-colors"
                                     >
                                         {{
                                             optionLetters.get(option[0]).display
@@ -495,6 +508,12 @@ onUnmounted(() => {
                                         <markdown-render
                                             :content="option[1]"
                                             class="flex items-center justify-center"
+                                        />
+                                        <img
+                                            v-if="option[2]"
+                                            :src="option[2]"
+                                            :alt="option[2]"
+                                            class="max-w-full object-contain"
                                         />
                                     </div>
                                 </button>
@@ -555,6 +574,12 @@ onUnmounted(() => {
 <style scoped>
 @reference "../style.css";
 @layer components {
+    :root {
+        --button-duration: 300ms;
+    }
+    .button-transition {
+        transition-duration: var(--button-duration);
+    }
     .button {
         @apply rounded-lg bg-apricot-93 hover:bg-apricot-85;
     }
