@@ -1,11 +1,15 @@
 # 刷题小工具
 
+刷客观题工具。
+
 容易注意到，项目名称开头是 `re-`。同时如果你有更好的注意力，就会发现作者名下还有一个不带 `re-` 的**开源了 prompt** 的纯
 vibe coding 项目。
 
 很显然作者用不下去那个东西了。因此作者决定纯手工重制一个。
 
 ~~ai 写的真丑啊，用起来也不顺手。~~
+
+~~不过作者也是没学过美术，和颜色布局打得有来没回。~~
 
 所有数据都存储在本地，因此本项目受到浏览器 localStorage 的体积限制，通常是 5MB。如果**合理使用**下碰到体积限制问题了就提
 issue，作者去换 [IndexedDB](https://developer.mozilla.org/zh-CN/docs/Web/API/IndexedDB_API)。
@@ -15,6 +19,8 @@ issue，作者去换 [IndexedDB](https://developer.mozilla.org/zh-CN/docs/Web/AP
 回归正题。部署在了 [https://re-subject-one.bluemangoo.net](https://re-subject-one.bluemangoo.net)， 你可以直接访问。
 
 **请在电脑访问，未做触屏优化。**
+
+**深色模式还没做，做完就把这行删了。**
 
 在管理题库的窗口，提供了示例题库 json 文件和此文件的格式描述 .d.ts 文件。一个大脑或者算法足够健康的智慧体都可以从里面提取出必要的信息来生成完整的题库并使用完整的功能。
 
