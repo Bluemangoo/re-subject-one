@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@import "misans-vf";
+@import "@bluemangoo/maple-mono-web/maple-mono.min.css";
+
+@import "katex/dist/katex.min.css";
+
+#app {
+    height: 100vh;
+    width: 100vw;
+}
+
+@theme {
+    --font-sans: "MiSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --font-mono: var(--maple-mono), SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@theme {
+    --color-apricot-97: #f9f4ee;
+    --color-apricot-95: #f6ede0;
+    --color-apricot-93: #f3e6d2;
+    --color-apricot-90: #e9dcc8;
+    --color-apricot-85: #d9ccb9;
+    --color-apricot-80: #cdbba2;
+    --color-apricot-75: #c0aa8b;
+    --color-apricot-70: #b7996d;
+    --color-apricot-60: #987b4f;
+    --color-apricot-dark-10: #030309;
+    --color-apricot-dark-15: #0a0a13;
+    --color-apricot-dark-20: #131328;
+    --color-apricot-dark-25: #1e1e39;
+    --color-apricot-dark-30: #282754;
+    --color-apricot-dark-35: #33316d;
+}
+
+@theme{
+    --color-blue2-60: #5a86a7;
+    --color-green2-60: #3d936f;
+    --color-green2-75: #4ab689;
+    --color-green2-85: #7de7b7;
+    --color-red2-40: #7f1f2c;
+    --color-red2-50: #a43944;
+    --color-red2-60: #c15c62;
+    --color-red2-75: #fe8389;
+    --color-red2-85: #feb9ba;
+    --color-red3-60: #da404e;
+}
+
+@theme{
+    --color-blueblack-10: #010309;
+    --color-blueblack-15: #060b14;
+    --color-blueblack-20: #0d1624;
+    --color-blueblack-25: #192230;
+    --color-blueblack-30: #212e42;
+    --color-blueblack-40: #3e4858;
+    --color-highlight-60: #a37640;
+    --color-disabled-40: #414853;
+    --color-disabled-50: #5c646f;
+    --color-disabled-70: #979fab;
+}
+
+:root {
+    @apply bg-apricot-95 text-blueblack-20 dark:bg-apricot-dark-10 ;
+}
+
+.paper {
+    position: relative;
+}
+
+@media (prefers-color-scheme: light) {
+    .paper::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        /*noinspection CssUnresolvedCustomProperty*/
+        background-image: var(--noise-bg);
+        image-rendering: pixelated;
+        opacity: 0.12;
+        mix-blend-mode: hard-light;
+        pointer-events: none;
+    }
+}
+
+
+:not(pre) > code {
+    @apply text-highlight-60;
+    border-radius: 4px;
+    padding: 2px 4px;
+    background-color: rgba(142, 150, 170, .24);
+    transition: color .25s, background-color .5s;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+*:focus,
+*:focus-visible {
+  outline: none;
+}

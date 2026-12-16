@@ -1,0 +1,110 @@
+{
+    "banks": [
+        {
+            "id": "example-react",
+            "title": "交互示例",
+            "description": "本题库包含各种题型",
+            "questions": [
+                {
+                    "id": "single-1",
+                    "type": "single",
+                    "stem": "这道题选A",
+                    "options": [
+                        { "id": "A", "text": "选项 A" },
+                        { "id": "B", "text": "选项 B" },
+                        { "id": "C", "text": "选项 C" },
+                        { "id": "D", "text": "选项 D" }
+                    ],
+                    "answer": "A"
+                },
+                {
+                    "id": "multiple-1",
+                    "type": "multiple",
+                    "stem": "这道题选AC",
+                    "options": [
+                        { "id": "A", "text": "选项 A" },
+                        { "id": "B", "text": "选项 B" },
+                        { "id": "C", "text": "选项 C" },
+                        { "id": "D", "text": "选项 D" }
+                    ],
+                    "answer": ["A", "C"]
+                },
+                {
+                    "id": "judge-1",
+                    "type": "judge",
+                    "stem": "这道题是对的",
+                    "answer": true
+                }
+            ]
+        },
+        {
+            "id": "example-extra",
+            "title": "扩展渲染示例",
+            "description": "本题库包含各种扩展功能的示例",
+            "questions": [
+                {
+                    "id": "example-image",
+                    "type": "single",
+                    "stem": "这道题有图片和解析",
+                    "images": ["https://via.placeholder.com/150"],
+                    "options": [
+                        { "id": "A", "text": "选项 A" },
+                        { "id": "B", "text": "选项 B" },
+                        { "id": "C", "text": "选项 C" },
+                        { "id": "D", "text": "选项 D" }
+                    ],
+                    "answer": "B",
+                    "explanation": "正确答案是 B，因为这是一个示例。"
+                },
+                {
+                    "id": "example-latex",
+                    "type": "single",
+                    "stem": "这道题有latex公式，请选择勾股定理。",
+                    "options": [
+                        { "id": "A", "text": "$$E=mc^2$$" },
+                        { "id": "B", "text": "$$a^2 + b^2 = c^2$$" },
+                        { "id": "C", "text": "$$\\int_0^1 x dx$$" },
+                        { "id": "D", "text": "$$\\frac{1}{2}$$" }
+                    ],
+                    "answer": "B"
+                },
+                {
+                    "id": "example-pre",
+                    "type": "multiple",
+                    "stem": "这道题有大量代码文本，请选择在 `JavaScript` 中声明变量的语句。",
+                    "options": [
+                        { "id": "A", "text": "`var x = 10;`" },
+                        { "id": "B", "text": "`let y = 20;`" },
+                        { "id": "C", "text": "`const z = 30;`" },
+                        { "id": "D", "text": "`int a = 5;`" }
+                    ],
+                    "answer": ["A", "B", "C"]
+                },
+                {
+                    "id": "example-latex-stem",
+                    "type": "single",
+                    "stem": "这道题的题干包含latex公式，请选择正确的答案。\n\n题干公式：$$\\frac{d}{dx}e^x = ?$$",
+                    "options": [
+                        { "id": "A", "text": "$$e^x$$" },
+                        { "id": "B", "text": "$$x e^{x-1}$$" },
+                        { "id": "C", "text": "$$\\ln(x)$$" },
+                        { "id": "D", "text": "$$1$$" }
+                    ],
+                    "answer": "A"
+                },
+                {
+                    "id": "example-code",
+                    "type": "single",
+                    "stem": "这道题的题干包含代码，请选择正确的答案。\n\n题干代码：\n```javascript\nfunction add(a, b) {\n    return a + b;\n}\n```\n请问 `add(2, 3)` 的返回值是多少？",
+                    "options": [
+                        { "id": "A", "text": "`5`" },
+                        { "id": "B", "text": "`23`" },
+                        { "id": "C", "text": "`undefined`" },
+                        { "id": "D", "text": "`NaN`" }
+                    ],
+                    "answer": "A"
+                }
+            ]
+        }
+    ]
+}
