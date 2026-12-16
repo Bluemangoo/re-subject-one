@@ -56,22 +56,22 @@ function close() {
 
 const handleFiles = async (files: File[]) => {
     warnings.value = [];
-    files.forEach((file) => {
-        if (file.type !== "application/json") {
-            warnings.value.push(`文件 ${file.name} 不是 JSON 文件，已忽略`);
-            return;
-        }
-
-        file.text().then((text) => {
+    await Promise.all(
+        files.map(async (file) => {
+            if (file.type !== "application/json") {
+                warnings.value.push(`文件 ${file.name} 不是 JSON 文件，已忽略`);
+                return;
+            }
             try {
+                const text = await file.text();
                 const data = JSON.parse(text);
                 warnings.value.push(...importFromJson(data));
             } catch (err) {
                 console.error(err);
-                warnings.value?.push(`文件 ${file.name} 解析失败，已忽略`);
+                warnings.value.push(`文件 ${file.name} 解析失败，已忽略`);
             }
-        });
-    });
+        }),
+    );
     saveTreeToLocalStorage();
     initData();
 };

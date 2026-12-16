@@ -63,6 +63,11 @@ export function loadState() {
         }
     }
     answerHistories.length = 0;
+    for (const bank of Object.values(bankMap)) {
+        for (const question of bank.questions) {
+            question.history.length = 0;
+        }
+    }
     for (const history of states.history) {
         const bank = bankMap[history.bankId];
         if (!bank) continue;
@@ -75,7 +80,6 @@ export function loadState() {
                 question,
                 history.answer,
             );
-            question.history.length = 0;
             question.history.push(answerHistory);
             answerHistories.push(answerHistory);
         } catch (e) {
