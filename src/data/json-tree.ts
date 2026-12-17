@@ -1,7 +1,13 @@
 import type { SBank, SFile, SOption, SQuestion } from "./static";
 import placeHolderData from "./bank-example.json";
 import QuestionBank, { bankMap } from "./question-bank.ts";
-import { answerHistories, loadState, saveState, states } from "./state.ts";
+import {
+    answerHistories,
+    loadState,
+    resetState,
+    saveState,
+    states,
+} from "./state.ts";
 import chooser from "./chooser.ts";
 
 export const treeRoot: SFile = {
@@ -313,6 +319,7 @@ export function clearData() {
         states.enableMultiple,
         states.enableJudge,
     );
+    resetState();
     saveTreeToLocalStorage();
     saveState();
 }

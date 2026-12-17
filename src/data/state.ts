@@ -5,19 +5,23 @@ import chooser from "./chooser.ts";
 import type { SAnswerHistory } from "./static";
 import { refRawField } from "../utils/responsive.ts";
 
-export const states = {
-    history: [] as SAnswerHistory[],
-    disabledBanks: [] as string[],
-    enableUnreach: true,
-    enableRight: true,
-    enableWrong: true,
-    enableSingle: true,
-    enableMultiple: true,
-    enableJudge: true,
-    autoCommit: false,
-    autoNext: false,
-    countViewType: "type" as "type" | "history" | "none",
-};
+function defaultState() {
+    return {
+        history: [] as SAnswerHistory[],
+        disabledBanks: [] as string[],
+        enableUnreach: true,
+        enableRight: true,
+        enableWrong: true,
+        enableSingle: true,
+        enableMultiple: true,
+        enableJudge: true,
+        autoCommit: false,
+        autoNext: false,
+        countViewType: "type" as "type" | "history" | "none",
+    };
+}
+
+export const states = defaultState();
 
 const localStorageKey = "app-state";
 
@@ -96,6 +100,10 @@ export function loadState() {
         states.enableMultiple,
         states.enableJudge,
     );
+}
+
+export function resetState() {
+    Object.assign(states, defaultState());
 }
 
 export const autoCommit = refRawField(

@@ -499,7 +499,12 @@ onUnmounted(() => {
                                     :class="buildButtonClass(option[0])"
                                 >
                                     <div
-                                        class="rounded-full size-8 flex items-center justify-center text-center self-baseline button-icon transition-colors"
+                                        class="size-8 flex items-center justify-center text-center self-baseline button-icon transition-colors"
+                                        :class="
+                                            question.type() == 'multiple'
+                                                ? 'rounded-lg'
+                                                : 'rounded-full'
+                                        "
                                     >
                                         {{
                                             optionLetters.get(option[0]).display

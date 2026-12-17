@@ -10,6 +10,7 @@ import aJump from "../utils/a-jump.ts";
 import IconSquareCheck from "../components/icons/icon-square-check.vue";
 import IconCircleCheck from "../components/icons/icon-circle-check.vue";
 import IconCircleCheckCross from "../components/icons/icon-circle-check-cross.vue";
+import { autoCommit, autoNext } from "../data/state.ts";
 
 async function confirmedClearData() {
     const result = await confirm({
@@ -266,6 +267,49 @@ const showBankLayer = ref(false);
                                 做错的题（共{{
                                     chooser.uiState.count.wrong
                                 }}道）
+                            </div>
+                        </div>
+                        <div
+                            class="rounded-lg bg-apricot-93 p-4 flex flex-col gap-2"
+                        >
+                            <div>做题器配置</div>
+                            <div
+                                @click="autoCommit = !autoCommit"
+                                class="w-full h-14 rounded-lg flex flex-row flex-nowrap items-center bg-apricot-90 hover:bg-apricot-85 px-4 gap-4"
+                                :class="
+                                    autoCommit
+                                        ? 'text-apricot-60'
+                                        : 'text-disabled-70'
+                                "
+                            >
+                                <div
+                                    class="size-3 m-0.5 rounded-full"
+                                    :class="
+                                        autoCommit
+                                            ? 'bg-apricot-60'
+                                            : 'bg-disabled-70'
+                                    "
+                                />
+                                选择选项后自动提交（单选题、判断题）
+                            </div>
+                            <div
+                                @click="autoNext = !autoNext"
+                                class="w-full h-14 rounded-lg flex flex-row flex-nowrap items-center bg-apricot-90 hover:bg-apricot-85 px-4 gap-4"
+                                :class="
+                                    autoNext
+                                        ? 'text-apricot-60'
+                                        : 'text-disabled-70'
+                                "
+                            >
+                                <div
+                                    class="size-3 m-0.5 rounded-full"
+                                    :class="
+                                        autoNext
+                                            ? 'bg-apricot-60'
+                                            : 'bg-disabled-70'
+                                    "
+                                />
+                                答案正确后自动跳转下一题
                             </div>
                         </div>
                     </div>
