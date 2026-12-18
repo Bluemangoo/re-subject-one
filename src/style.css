@@ -60,7 +60,8 @@
 }
 
 :root {
-    @apply bg-apricot-95 text-blueblack-20 dark:bg-apricot-dark-10 ;
+    @apply bg-apricot-95 text-blueblack-20;
+    /*@apply dark:bg-apricot-dark-10;*/
 }
 
 .paper {
@@ -91,14 +92,15 @@
 }
 
 .no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
+
 .no-scrollbar::-webkit-scrollbar {
-  display: none;
+    display: none;
 }
 
 *:focus,
 *:focus-visible {
-  outline: none;
+    outline: none;
 }
